@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal de Inventário e Documentação de TI">
+    <meta name="author" content="Nome do Aluno">
+    <title>Portal de Inventário e Documentação de TI</title>
+</head>
+<body id="topo">
+
+    <header>
+        <h1>Portal de Inventário e Documentação de TI</h1>
+        <p>Identificação: Turma 62.2 - Aluno: Enzo Calegaro Camargo</p>
+    </header>
+
+    <nav>
+        <h2>Navegação Interna</h2>
+        <ul>
+            <li><a href="#inventario">Cadastro de Ativos</a></li>
+            <li><a href="#rede">Planejamento de Rede</a></li>
+            <li><a href="#documentacao">Documentação e Logs</a></li>
+            <li><a href="#monitoramento">Monitoramento e FAQ</a></li>
+            <li><a href="#topologia">Topologia de Rede</a></li>
+        </ul>
+
+        <h2>Documentações Oficiais</h2>
+        <ul>
+            <li><a href="https://developer.mozilla.org/pt-BR/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+            <li><a href="https://www.w3.org/" target="_blank" rel="noopener">W3C Oficial</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="inventario">
+            <h2>Cadastro de Ativos</h2>
+            <article>
+                <h3>Formulário de Inclusão</h3>
+                <form action="#" method="post">
+                    <fieldset>
+                        <legend>Dados Técnicos do Ativo</legend>
+                        
+                        <p>
+                            <label for="hostname">Nome do Host:</label>
+                            <input type="text" id="hostname" name="hostname" required>
+                        </p>
+
+                        <p>
+                            <label for="ip_address">Endereço IP:</label>
+                            <input type="text" id="ip_address" name="ip_address" pattern="^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$" placeholder="Ex: 192.168.0.1" required>
+                        </p>
+
+                        <p>
+                            <label for="ram">Memória RAM (GB):</label>
+                            <input type="number" id="ram" name="ram" min="1" max="1024" required>
+                        </p>
+
+                        <p>
+                            <label for="os">Sistema Operacional:</label>
+                            <select id="os" name="os" required>
+                                <option value="">Selecione um sistema...</option>
+                                <optgroup label="Grupo Windows">
+                                    <option value="win10">Windows 10</option>
+                                    <option value="winserver">Windows Server 2022</option>
+                                </optgroup>
+                                <optgroup label="Grupo Linux">
+                                    <option value="ubuntu">Ubuntu 22.04 LTS</option>
+                                    <option value="debian">Debian 12</option>
+                                </optgroup>
+                            </select>
+                        </p>
+
+                        <p>
+                            <label for="fabricante">Marca / Fabricante:</label>
+                            <input list="marcas" id="fabricante" name="fabricante" required>
+                            <datalist id="marcas">
+                                <option value="Dell"></option>
+                                <option value="HP"></option>
+                                <option value="Cisco"></option>
+                            </datalist>
+                        </p>
+
+                        <p>
+                            <button type="submit">Salvar Ativo</button>
+                        </p>
+                    </fieldset>
+                </form>
+            </article>
+        </section>
+
+        <section id="rede">
+            <h2>Planejamento de Rede</h2>
+            <article>
+                <h3>Tabela de Endereçamento IP</h3>
+                <table>
+                    <caption>Detalhamento de VLANs e Setores</caption>
+                    <thead>
+                        <tr>
+                            <th>VLAN</th>
+                            <th>Setor</th>
+                            <th>Faixa de IP</th>
+                            <th>Máscara</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">VLAN 10</td>
+                            <td>Recursos Humanos</td>
+                            <td>192.168.10.1 - 192.168.10.50</td>
+                            <td>255.255.255.0</td>
+                        </tr>
+                        <tr>
+                            <td>Financeiro</td>
+                            <td>192.168.10.51 - 192.168.10.100</td>
+                            <td>255.255.255.0</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Nota: IPs estáticos reservados para servidores.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </article>
+        </section>
+
+        <section id="documentacao">
+            <h2>Documentação e Logs</h2>
+            <article>
+                <h3>Procedimentos de Rede</h3>
+                <p>Para reiniciar o <abbr title="Domain Name System">DNS</abbr>, use <kbd>Ctrl</kbd>+<kbd>C</kbd> e digite:</p>
+                <pre><code>systemctl restart bind9</code></pre>
+                <p>Saída do log: <samp>Service restarted successfully.</samp></p>
+            </article>
+        </section>
+
+        <section id="monitoramento">
+            <h2>Monitoramento e FAQ</h2>
+            <article>
+                <h3>Status de Recursos</h3>
+                <p>Uso de CPU: <meter value="0.7" min="0" max="1">70%</meter></p>
+                <p>Uso de Disco: <progress value="45" max="100">45%</progress></p>
+                <p><mark>Aviso: IP 192.168.1.100 bloqueado por excesso de tentativas.</mark></p>
+            </article>
+
+            <article>
+                <h3>Perguntas Frequentes</h3>
+                <details>
+                    <summary>Como resetar a senha de admin?</summary>
+                    <p>Contate o administrador de nível 2 via chamado interno.</p>
+                </details>
+            </article>
+        </section>
+
+        <section id="topologia">
+            <h2>Topologia</h2>
+            <article>
+                <h3>Visualização da Rede</h3>
+                <figure>
+                    <img src="Rede-2.png" alt="Diagrama de rede mostrando conexões entre switches e roteadores" width="500">
+                    <figcaption>Figura 1: Topologia lógica da unidade central.</figcaption>
+                </figure>
+            </article>
+        </section>
+        
+    </main>
+
+    <aside>
+        <h3>Status do Sistema</h3>
+        <p>Servidores: <strong>Online</strong></p>
+    </aside>
+
+    <footer>
+        <hr>
+        <p><a href="#topo">Voltar ao Topo</a></p>
+        <p>&copy; <time datetime="2026-04-15">2026</time> - Documentação Técnica de TI</p>
+    </footer>
+
+</body>
+</html>
